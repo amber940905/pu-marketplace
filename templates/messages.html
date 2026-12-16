@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}我的訊息｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<header class="messages-header">
+    <h1>我的訊息</h1>
+    <p class="subtitle">與校園中的買家、賣家保持聯繫。</p>
+</header>
+
+<div class="message-list">
+
+    {% for chat in chat_list %}
+
+    <a href="{{ url_for('chat', conversation_id=chat._id|string) }}"
+       class="message-item">
+
+
+<div class="message-avatar">
+
+    {% if chat.other_avatar %}
+
+    <img src="{{ url_for('static', filename='uploads/' ~ chat.other_avatar) }}"
+         alt="{{ chat.other_name }}的大頭貼">
+
+    {% else %}
+
+    <i data-lucide="user-round"></i>
+
+    {% endif %}
+
+</div>
+
+
+        <div class="message-info">
+
+            <div class="message-top">
+                <h3>{{ chat.other_name }}</h3>
+
+                <span class="message-time"
+                      data-time="{{ chat.updated_at.isoformat() }}Z">
+                    {{ chat.updated_at.strftime('%H:%M') }}
+                </span>
+            </div>
+
+            <p class="message-product">
+                {{ chat.product_name }}
+            </p>
+
+
+<div class="message-bottom">
+
+    <p>{{ chat.last_message or "開始新的對話" }}</p>
+
+    {% if chat.unread_count > 0 %}
+
+    <span class="unread-count">
+        {{ '99+' if chat.unread_count > 99 else chat.unread_count }}
+    </span>
+
+    {% endif %}
+
+</div>
+
+
+        </div>
+
+    </a>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i data-lucide="message-circle"></i>
+
+        <h3>目前還沒有訊息</h3>
+
+        <p>找到喜歡的商品，就和賣家聊聊吧！</p>
+
+        <a href="/category">探索二手好物</a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="eco-note">
+    <i data-lucide="shield-check"></i>
+    <p>建議選擇校園公共場所面交，保障雙方交易安全。</p>
+</div>
+
+<script>
+    document.querySelectorAll(".message-time").forEach(item => {
+
+        const date = new Date(item.dataset.time);
+
+        item.textContent = date.toLocaleString("zh-TW", {
+            timeZone: "Asia/Taipei",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+
+    });
+</script>
+
+{% endblock %}

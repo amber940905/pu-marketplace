@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block title %}會員註冊｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <a href="/login" class="auth-back">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    <div class="auth-brand">
+
+        <div class="auth-logo">
+            <i data-lucide="shopping-bag"></i>
+        </div>
+
+        <h1>靜宜二手市集</h1>
+        <p class="subtitle">讓好物，延續校園日常。</p>
+
+    </div>
+
+    <div class="auth-heading">
+
+        <h2>建立帳號</h2>
+        <p class="subtitle">加入我們，一起延續好物的價值。</p>
+
+    </div>
+
+    <form class="auth-form" action="/register" method="POST">
+
+        {% if error %}
+        <div class="auth-error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- 使用者暱稱 -->
+
+        <div class="form-group">
+
+            <label for="nickname">使用者暱稱</label>
+
+            <div class="auth-input">
+
+                <i data-lucide="user-round"></i>
+
+                <input type="text"
+                       id="nickname"
+                       name="nickname"
+                       placeholder="請輸入暱稱"
+                       maxlength="30"
+                       value="{{ request.form.get('nickname', '') }}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- 性別 -->
+
+        <div class="form-group">
+
+            <label for="gender">性別</label>
+
+            <div class="auth-input auth-select">
+
+                <i data-lucide="users-round"></i>
+
+                <select id="gender" name="gender">
+
+                    {% for gender in ["不公開", "男性", "女性", "其他"] %}
+
+                    <option value="{{ gender }}"
+                        {% if request.form.get('gender', '不公開') == gender %}selected{% endif %}>
+                        {{ gender }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <i data-lucide="chevron-down"></i>
+
+            </div>
+
+        </div>
+
+        <!-- 科系 -->
+
+        <div class="form-group">
+
+            <label for="department">就讀科系</label>
+
+            <div class="auth-input auth-select">
+
+                <i data-lucide="graduation-cap"></i>
+
+
+<select id="department" name="department">
+
+    <option value="">請選擇科系（選填）</option>
+
+    {% for college, departments in department_groups.items() %}
+
+    <optgroup label="{{ college }}">
+
+        {% for department in departments %}
+
+        <option value="{{ department }}"
+            {% if request.form.get('department') == department %}selected{% endif %}>
+            {{ department }}
+        </option>
+
+        {% endfor %}
+
+    </optgroup>
+
+    {% endfor %}
+
+</select>
+
+
+                <i data-lucide="chevron-down"></i>
+
+            </div>
+
+        </div>
+
+        <!-- 年級 -->
+
+        <div class="form-group">
+
+            <label for="grade">就讀年級</label>
+
+            <div class="auth-input auth-select">
+
+                <i data-lucide="book-open"></i>
+
+                <select id="grade" name="grade">
+
+                    <option value="">請選擇年級（選填）</option>
+
+                    {% for grade in [
+                        "大一", "大二", "大三", "大四",
+                        "延畢", "碩一", "碩二",
+                        "碩三以上", "博士班", "其他"
+                    ] %}
+
+                    <option value="{{ grade }}"
+                        {% if request.form.get('grade') == grade %}selected{% endif %}>
+                        {{ grade }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <i data-lucide="chevron-down"></i>
+
+            </div>
+
+        </div>
+
+        <!-- 電子郵件 -->
+
+        <div class="form-group">
+
+            <label for="email">電子郵件</label>
+
+            <div class="auth-input">
+
+                <i data-lucide="mail"></i>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="請輸入電子郵件"
+                       value="{{ request.form.get('email', '') }}"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- 密碼 -->
+
+        <div class="form-group">
+
+            <label for="password">密碼</label>
+
+            <div class="auth-input">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="請設定至少 8 個字元的密碼"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="password-toggle"
+                        data-target="password">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- 確認密碼 -->
+
+        <div class="form-group">
+
+            <label for="confirm-password">確認密碼</label>
+
+            <div class="auth-input">
+
+                <i data-lucide="lock-keyhole"></i>
+
+                <input type="password"
+                       id="confirm-password"
+                       name="confirm_password"
+                       placeholder="請再次輸入密碼"
+                       minlength="8"
+                       required>
+
+                <button type="button"
+                        class="password-toggle"
+                        data-target="confirm-password">
+
+                    <i data-lucide="eye"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- 個人資料公開提醒 -->
+
+        <div class="register-privacy">
+
+            <i data-lucide="shield-check"></i>
+
+            <p>
+                暱稱及你選擇填寫的性別、科系與年級，
+                將顯示於會員資訊頁面。
+                電子郵件及密碼不會公開。
+            </p>
+
+        </div>
+
+        <button type="submit" class="primary-button">
+            建立帳號
+        </button>
+
+    </form>
+
+    <p class="auth-switch">
+
+        已經有帳號？
+        <a href="/login">返回登入</a>
+
+    </p>
+
+    <div class="auth-footer">
+
+        <i data-lucide="leaf"></i>
+        <p>從每一次循環，開始永續生活。</p>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block navbar %}{% endblock %}

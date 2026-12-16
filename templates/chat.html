@@ -1,0 +1,270 @@
+
+{% extends "base.html" %}
+
+{% block title %}聊天室｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+
+<div class="chat-header">
+
+    <a href="{{ url_for('message_list') }}"
+       aria-label="返回訊息列表">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    {% if other_user %}
+
+    <a href="{{ url_for('member_profile', member_id=other_id) }}"
+       class="chat-member-link"
+       aria-label="查看 {{ other_name }} 的會員資料">
+
+        <div class="message-avatar">
+
+            {% if other_user.avatar %}
+            <img src="{{ url_for('static', filename='uploads/' ~ other_user.avatar) }}"
+                 alt="{{ other_name }}的大頭貼">
+            {% else %}
+            <i data-lucide="user-round"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="chat-user">
+
+            <h3>{{ other_name }}</h3>
+
+            <p class="subtitle">
+
+                {% if other_user.department or other_user.grade %}
+
+                    {{ other_user.department or '' }}
+
+                    {% if other_user.department and other_user.grade %}
+                        ・
+                    {% endif %}
+
+                    {{ other_user.grade or '' }}
+
+                {% else %}
+                    尚未公開科系及年級
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <i data-lucide="chevron-right"
+           class="chat-member-arrow"></i>
+
+    </a>
+
+    {% else %}
+
+    <div class="message-avatar">
+        <i data-lucide="user-round"></i>
+    </div>
+
+    <div class="chat-user">
+        <h3>{{ other_name }}</h3>
+        <p class="subtitle">會員資料暫無法取得</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- 聊天相關商品 -->
+<a href="/detail/{{ conversation.product_id }}" class="chat-product">
+
+    <div class="chat-product-image">
+
+        {% if product and product.image %}
+
+        <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+             alt="{{ product.name }}">
+
+        {% else %}
+
+        <i data-lucide="package"></i>
+
+        {% endif %}
+
+    </div>
+
+    <div class="chat-product-info">
+
+        <h3>{{ conversation.product_name }}</h3>
+
+        {% if product %}
+
+        <p class="product-price">NT${{ product.price }}</p>
+
+        {% else %}
+
+        <p class="subtitle">商品已不存在</p>
+
+        {% endif %}
+
+    </div>
+
+    <i data-lucide="chevron-right"></i>
+
+</a>
+
+
+<!-- 交易管理區塊 -->
+<div class="chat-transaction">
+
+    {% if not transaction or transaction.status in ["已取消", "已拒絕"] %}
+
+        {% if current_user_id == conversation.buyer_id and product and product.status == "available" %}
+
+        <form action="{{ url_for('request_transaction', conversation_id=conversation_id) }}"
+              method="POST">
+
+            <button class="trade-button" type="submit">
+                提出交易申請
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p class="trade-description">目前沒有進行中的交易</p>
+
+        {% endif %}
+
+    {% elif transaction.status == "進行中" %}
+
+        {% if current_user_id == conversation.seller_id %}
+
+        <h3>收到交易申請</h3>
+        <p class="trade-description">買家希望與你進行商品交易。</p>
+
+        <div class="trade-actions">
+
+            <form action="{{ url_for('update_transaction', transaction_id=transaction._id|string, action='reject') }}"
+                  method="POST">
+                <button class="trade-button secondary" type="submit">
+                    拒絕交易
+                </button>
+            </form>
+
+            <form action="{{ url_for('update_transaction', transaction_id=transaction._id|string, action='accept') }}"
+                  method="POST">
+                <button class="trade-button" type="submit">
+                    接受交易
+                </button>
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <h3>等待賣家確認</h3>
+        <p class="trade-description">交易申請已送出。</p>
+
+        <form action="{{ url_for('update_transaction', transaction_id=transaction._id|string, action='cancel') }}"
+              method="POST">
+            <button class="trade-button secondary" type="submit">
+                取消申請
+            </button>
+        </form>
+
+        {% endif %}
+
+    {% elif transaction.status == "待面交" %}
+
+        <h3>等待校園面交</h3>
+        <p class="trade-description">請雙方確認面交時間及地點。</p>
+
+        <div class="trade-actions">
+
+            <form action="{{ url_for('update_transaction', transaction_id=transaction._id|string, action='cancel') }}"
+                  method="POST"
+                  onsubmit="return confirm('確定取消這筆交易嗎？')">
+                <button class="trade-button secondary" type="submit">
+                    取消交易
+                </button>
+            </form>
+
+            {% if current_user_id == conversation.seller_id %}
+
+            <form action="{{ url_for('update_transaction', transaction_id=transaction._id|string, action='complete') }}"
+                  method="POST"
+                  onsubmit="return confirm('確定已完成面交及收款嗎？')">
+                <button class="trade-button success" type="submit">
+                    完成交易
+                </button>
+            </form>
+
+            {% endif %}
+
+        </div>
+
+    {% elif transaction.status == "已完成" %}
+
+        <div class="trade-completed">
+            <i data-lucide="circle-check"></i>
+            <h3>交易已完成</h3>
+            <p>謝謝你，讓校園好物延續價值。</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- 歷史聊天訊息 -->
+<div class="chat-messages" id="chat-messages">
+
+    {% for message in chat_messages %}
+
+    <div class="chat-row {{ 'sent' if message.sender_id == current_user_id else 'received' }}">
+
+        <div class="chat-bubble">
+            {{ message.content }}
+        </div>
+
+        <span class="chat-time"
+              data-time="{{ message.created_at.isoformat() }}Z">
+            {{ message.created_at.strftime('%H:%M') }}
+        </span>
+
+    </div>
+
+    {% else %}
+
+    <div class="chat-date" id="chat-empty">
+        開始聊聊，讓好物延續新的故事。
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+
+{% block navbar %}
+
+<form class="chat-input-bar"
+      id="chat-form"
+      data-conversation-id="{{ conversation_id }}"
+      data-user-id="{{ current_user_id }}">
+
+    <input type="text" id="chat-input"
+           placeholder="輸入訊息..."
+           maxlength="500"
+           autocomplete="off" required>
+
+    <button type="submit" class="send-button">
+        <i data-lucide="send"></i>
+    </button>
+
+</form>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+{% endblock %}

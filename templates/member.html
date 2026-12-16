@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ member.nickname }}｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="member-page">
+
+    <!-- 頁面標題 -->
+    <div class="member-header">
+        <button type="button" onclick="history.back()"
+                aria-label="返回上一頁">
+            <i data-lucide="chevron-left"></i>
+        </button>
+
+        <h1>會員資料</h1>
+    </div>
+
+    <!-- 會員資訊 -->
+    <div class="member-card">
+
+        <div class="member-avatar">
+            {% if member.avatar %}
+            <img src="{{ url_for('static', filename='uploads/' ~ member.avatar) }}"
+                 alt="{{ member.nickname }}的大頭貼">
+            {% else %}
+            <i data-lucide="user-round"></i>
+            {% endif %}
+        </div>
+
+        <h2>{{ member.nickname }}</h2>
+
+        <p class="member-subtitle">
+            {% if member.department or member.grade %}
+
+                {{ member.department or '' }}
+
+                {% if member.department and member.grade %}
+                    ・
+                {% endif %}
+
+                {{ member.grade or '' }}
+
+            {% else %}
+                尚未公開科系及年級
+            {% endif %}
+        </p>
+
+        {% if member.gender and member.gender != "不公開" %}
+        <p class="member-gender">{{ member.gender }}</p>
+        {% endif %}
+
+        {% if member.bio %}
+        <div class="member-bio">
+            {{ member.bio }}
+        </div>
+        {% endif %}
+
+        <!-- 會員統計 -->
+        <div class="member-stats">
+
+            <div>
+                <strong>{{ product_count }}</strong>
+                <span>販售中商品</span>
+            </div>
+
+            <div>
+                <strong>{{ completed_count }}</strong>
+                <span>完成交易</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 會員刊登商品 -->
+    <div class="member-section-title">
+        <h2>刊登中的商品</h2>
+        <span>共 {{ product_count }} 件</span>
+    </div>
+
+    {% if member_products %}
+
+    <div class="member-product-grid">
+
+        {% for product in member_products %}
+
+        <a href="/detail/{{ product._id }}"
+           class="member-product-card">
+
+            <div class="member-product-image">
+
+                {% if product.image %}
+                <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                     alt="{{ product.name }}"
+                     loading="lazy">
+                {% else %}
+                <i data-lucide="image"></i>
+                {% endif %}
+
+            </div>
+
+            <div class="member-product-info">
+
+                <span class="member-product-category">
+                    {{ product.category }}
+                </span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p>NT$ {{ product.price }}</p>
+
+            </div>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="member-empty">
+        <i data-lucide="package-open"></i>
+        <h3>目前沒有刊登中的商品</h3>
+        <p>之後再來看看有沒有新的好物吧！</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

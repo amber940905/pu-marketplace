@@ -1,0 +1,127 @@
+
+{% extends "base.html" %}
+
+{% block title %}編輯商品｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="transactions-header">
+
+    <a href="/my-products">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    <h2>編輯商品</h2>
+
+</div>
+
+<p class="subtitle">更新你的商品資訊。</p>
+
+<form method="POST" class="edit-product-form">
+
+    {% if error %}
+    <div class="auth-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="edit-image">
+
+        {% if product.image %}
+
+        <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+             alt="{{ product.name }}">
+
+        {% else %}
+
+        <i data-lucide="package"></i>
+
+        {% endif %}
+
+    </div>
+
+    <label>商品名稱</label>
+
+    <input type="text"
+           name="name"
+           value="{{ product.name }}"
+           required>
+
+    <label>商品描述</label>
+
+    <textarea name="description"
+              rows="5"
+              required>{{ product.description }}</textarea>
+
+    <label>商品分類</label>
+
+    <select name="category" required>
+
+        {% set categories = ["書籍教材", "3C用品", "服飾配件", "宿舍生活", "其他好物"] %}
+
+        {% if product.category not in categories %}
+        <option value="{{ product.category }}" selected>
+            {{ product.category }}
+        </option>
+        {% endif %}
+
+        {% for category in categories %}
+
+        <option value="{{ category }}"
+                {% if product.category == category %}selected{% endif %}>
+            {{ category }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>商品新舊程度</label>
+
+    <select name="condition" required>
+
+        {% set conditions = ["全新", "九成新", "八成新", "七成新", "有使用痕跡"] %}
+
+        {% if product.condition not in conditions %}
+        <option value="{{ product.condition }}" selected>
+            {{ product.condition }}
+        </option>
+        {% endif %}
+
+        {% for condition in conditions %}
+
+        <option value="{{ condition }}"
+                {% if product.condition == condition %}selected{% endif %}>
+            {{ condition }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label>商品價格（NT$）</label>
+
+    <input type="number"
+           name="price"
+           value="{{ product.price }}"
+           min="0"
+           step="1"
+           required>
+
+    <label>面交地點</label>
+
+    <input type="text"
+           name="location"
+           value="{{ product.location }}"
+           required>
+
+    <button type="submit" class="edit-save-button">
+        <i data-lucide="check"></i>
+        儲存修改
+    </button>
+
+    <a href="/my-products" class="edit-cancel-button">
+        取消修改
+    </a>
+
+</form>
+
+{% endblock %}

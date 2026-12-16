@@ -1,0 +1,219 @@
+
+{% extends "base.html" %}
+
+{% block title %}編輯個人資料｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="transactions-header">
+
+    <a href="/profile">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    <h2>編輯個人資料</h2>
+
+</div>
+
+<p class="subtitle">建立你的校園市集個人檔案。</p>
+
+<form method="POST"
+      enctype="multipart/form-data"
+      class="edit-product-form">
+
+    {% if error %}
+    <div class="auth-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="avatar-editor">
+
+        <div class="avatar-preview" id="avatar-preview">
+
+            {% if user.avatar %}
+
+            <img src="{{ url_for('static', filename='uploads/' ~ user.avatar) }}"
+                 alt="個人大頭貼">
+
+            {% else %}
+
+            <i data-lucide="user-round"></i>
+
+            {% endif %}
+
+        </div>
+
+        <label for="avatar" class="avatar-upload-label">
+            <i data-lucide="camera"></i>
+            更換大頭貼
+        </label>
+
+        <input type="file"
+               id="avatar"
+               name="avatar"
+               accept="image/jpeg,image/png,image/webp"
+               hidden>
+
+        <p class="subtitle">支援 JPG、PNG、WEBP，最大 5MB</p>
+
+    </div>
+
+    <label for="nickname">使用者暱稱</label>
+
+    <input type="text"
+           id="nickname"
+           name="nickname"
+           value="{{ user.nickname }}"
+           maxlength="30"
+           required>
+
+    <label for="gender">性別</label>
+
+    <select name="gender" id="gender">
+
+        {% for gender in ["不公開", "男性", "女性", "其他"] %}
+
+        <option value="{{ gender }}"
+                {% if user.gender == gender %}selected{% endif %}>
+            {{ gender }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label for="department">科系</label>
+
+
+
+<select id="department" name="department">
+
+    <option value="">不公開／尚未設定</option>
+
+    {% set current_department = request.form.get('department', user.department or '') %}
+
+    {% set all_departments = department_groups.values() | sum(start=[]) %}
+
+    {% if current_department and current_department not in all_departments %}
+
+    <option value="{{ current_department }}" selected>
+        {{ current_department }}（原有科系）
+    </option>
+
+    {% endif %}
+
+    {% for college, departments in department_groups.items() %}
+
+    <optgroup label="{{ college }}">
+
+        {% for department in departments %}
+
+        <option value="{{ department }}"
+            {% if current_department == department %}selected{% endif %}>
+            {{ department }}
+        </option>
+
+        {% endfor %}
+
+    </optgroup>
+
+    {% endfor %}
+
+</select>
+
+
+
+    <label for="grade">年級</label>
+
+    <select name="grade" id="grade">
+
+        {% set grades = ["大一", "大二", "大三", "大四", "延畢", "碩士班", "博士班", "其他"] %}
+
+        <option value="">不公開／尚未設定</option>
+
+        {% if user.grade and user.grade not in grades %}
+        <option value="{{ user.grade }}" selected>
+            {{ user.grade }}
+        </option>
+        {% endif %}
+
+        {% for grade in grades %}
+
+        <option value="{{ grade }}"
+                {% if user.grade == grade %}selected{% endif %}>
+            {{ grade }}
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+    <label for="bio">個人簡介</label>
+
+    <textarea id="bio"
+              name="bio"
+              rows="4"
+              maxlength="200"
+              placeholder="簡單介紹自己，讓其他會員更認識你。">{{ user.bio or '' }}</textarea>
+
+    <label>電子郵件</label>
+
+    <input type="email"
+           value="{{ user.email }}"
+           disabled>
+
+    <div class="profile-privacy-note">
+        <i data-lucide="shield-check"></i>
+
+        <p>
+            大頭貼、暱稱、已填寫的科系、年級及個人簡介
+            將顯示於公開會員頁面。
+            性別可選擇不公開，電子郵件不會公開。
+        </p>
+    </div>
+
+    <button type="submit" class="edit-save-button">
+        <i data-lucide="check"></i>
+        儲存個人資料
+    </button>
+
+    <a href="/profile" class="edit-cancel-button">
+        取消修改
+    </a>
+
+</form>
+
+<script>
+    const avatarInput = document.getElementById("avatar");
+    const avatarPreview = document.getElementById("avatar-preview");
+
+    avatarInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("圖片大小不可超過 5MB");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            const image = document.createElement("img");
+
+            image.src = event.target.result;
+            image.alt = "大頭貼預覽";
+
+            avatarPreview.replaceChildren(image);
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+</script>
+
+{% endblock %}

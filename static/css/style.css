@@ -1,0 +1,2465 @@
+
+/* 全站共用配色 */
+:root {
+    --background: #FAF7F2;
+    --primary: #EFC653;
+    --light-yellow: #F5EFD9;
+    --gold: #A98248;
+    --text: #34342D;
+    --muted: #918D82;
+    --white: #FFFFFF;
+    --border: #E8E4DC;
+}
+
+/* 基本設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Serif TC", serif;
+    background: #EFEDE8;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* 手機版容器 */
+.app-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var(--background);
+    position: relative;
+}
+
+.page-content {
+    padding: 24px 20px 100px;
+}
+
+/* 標題 */
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 搜尋欄 */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 12px 16px;
+    margin: 20px 0;
+}
+
+.search-bar input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.search-bar svg {
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+/* 共用按鈕 */
+.primary-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary);
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 共用輸入欄位 */
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    outline: none;
+    color: var(--text);
+}
+
+.form-input:focus {
+    border-color: var(--gold);
+}
+
+textarea.form-input {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* 共用商品卡片 */
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 12px;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-price {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.product-meta {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* 底部導覽列 */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 10px 8px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 100;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.nav-item svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.6;
+}
+
+.nav-item.active {
+    color: var(--gold);
+}
+
+.publish-icon {
+    width: 48px;
+    height: 36px;
+    border-radius: 13px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+}
+
+/* 共用分隔線 */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+}
+
+/* 小型標籤 */
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--light-yellow);
+    color: var(--gold);
+    font-size: 12px;
+}
+
+
+/* 首頁專用樣式 */
+
+.home-header {
+    margin-top: 12px;
+    margin-bottom: 16px;
+}
+
+.home-header .subtitle {
+    margin-top: 6px;
+}
+
+.home-banner {
+    background: #F8EDC4;
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-bottom: 22px;
+}
+
+.home-banner p {
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.home-banner h2 {
+    font-size: 21px;
+    margin: 6px 0;
+}
+
+.home-banner a {
+    font-size: 12px;
+    color: var(--gold);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.category-grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.category-icon {
+    width: 100%;
+    max-width: 60px;
+    aspect-ratio: 1;
+    background: var(--light-yellow);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-icon svg {
+    width: 25px;
+    height: 25px;
+    color: var(--gold);
+    stroke-width: 1.5;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-heading a {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.product-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #F1EDE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-placeholder svg {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+    stroke-width: 1;
+}
+
+body:has(.home-header) .nav-item:first-child {
+    color: var(--gold);
+}
+
+
+/* 商品分類頁 */
+
+.category-header {
+    margin-top: 12px;
+}
+
+.category-header .subtitle {
+    margin-top: 6px;
+}
+
+.category-layout {
+    display: grid;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.category-sidebar {
+    background: #F5EFDF;
+    border-radius: 10px;
+    min-height: 480px;
+    overflow: hidden;
+}
+
+.category-option {
+    display: block;
+    padding: 18px 4px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-left: 3px solid transparent;
+}
+
+.category-option.selected {
+    background: #F8E5A4;
+    color: var(--gold);
+    font-weight: 700;
+    border-left-color: var(--gold);
+}
+
+.category-products {
+    min-width: 0;
+}
+
+.category-products h2 {
+    margin-bottom: 4px;
+}
+
+.category-result {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 16px 0 6px;
+}
+
+.list-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.list-product-image {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #F1EDE3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.list-product-image svg {
+    width: 28px;
+    height: 28px;
+    color: var(--gold);
+    stroke-width: 1.3;
+}
+
+.list-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.list-product-info h3 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.list-product-info .product-price {
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+.empty-state {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-state svg {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 10px;
+}
+
+body:has(.category-header) .nav-item:nth-child(2) {
+    color: var(--gold);
+}
+
+
+/* 商品詳細頁 */
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.detail-header svg {
+    width: 22px;
+    height: 22px;
+}
+
+.icon-button {
+    background: transparent;
+    border: none;
+    color: var(--text);
+}
+
+.detail-image {
+    width: 100%;
+    aspect-ratio: 1.2;
+    background: #F1EDE3;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-image svg {
+    width: 80px;
+    height: 80px;
+    color: var(--gold);
+    stroke-width: 1;
+}
+
+.detail-info {
+    margin-top: 20px;
+}
+
+.detail-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.detail-price {
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 6px 0 12px;
+}
+
+.detail-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.detail-location svg {
+    width: 16px;
+    height: 16px;
+}
+
+.detail-description p {
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 10px;
+}
+
+.seller-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.seller-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--light-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+}
+
+.seller-info {
+    flex: 1;
+}
+
+.eco-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #EDF0E6;
+    color: #798B69;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.eco-note svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.detail-actions {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 12px;
+    z-index: 100;
+}
+
+.favorite-button {
+    width: 52px;
+    height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favorite-button.favorited {
+    color: #C76B6B;
+    border-color: #C76B6B;
+}
+
+.favorite-button.favorited svg {
+    fill: #C76B6B;
+}
+
+.contact-button {
+    flex: 1;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+
+/* 商品刊登頁 */
+
+.publish-header {
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+.publish-header .subtitle {
+    margin-top: 6px;
+}
+
+.publish-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group > label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.required {
+    color: #A98248;
+}
+
+.upload-area {
+    width: 100%;
+    height: 180px;
+    border: 1.5px dashed #CDBB93;
+    border-radius: 14px;
+    background: #F5F0E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+#upload-placeholder {
+    text-align: center;
+    color: var(--gold);
+}
+
+#upload-placeholder svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.4;
+    margin-bottom: 8px;
+}
+
+#upload-placeholder p {
+    font-size: 14px;
+}
+
+#upload-placeholder span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+#image-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.publish-form select {
+    appearance: auto;
+    color: var(--text);
+}
+
+.price-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.price-input span {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.price-input input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.publish-form .eco-note {
+    margin-top: 0;
+}
+
+.publish-submit {
+    margin-bottom: 10px;
+}
+
+body:has(.publish-header) .nav-item:nth-child(3) {
+    color: var(--gold);
+}
+
+
+/* 會員登入與註冊頁 */
+
+.auth-page {
+    padding-top: 8px;
+}
+
+.auth-back {
+    display: inline-flex;
+    color: var(--text);
+}
+
+.auth-brand {
+    text-align: center;
+    margin: 30px 0 36px;
+}
+
+.auth-logo {
+    width: 76px;
+    height: 76px;
+    background: var(--light-yellow);
+    color: var(--gold);
+    border-radius: 24px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-logo svg {
+    width: 36px;
+    height: 36px;
+    stroke-width: 1.4;
+}
+
+.auth-brand .subtitle {
+    margin-top: 6px;
+}
+
+.auth-heading {
+    margin-bottom: 24px;
+}
+
+.auth-heading h2 {
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.auth-input:focus-within {
+    border-color: var(--gold);
+}
+
+.auth-input > svg {
+    width: 19px;
+    height: 19px;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.auth-input input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+}
+
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.auth-form .primary-button {
+    margin-top: 8px;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 24px;
+}
+
+.auth-switch a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #798B69;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+.auth-footer svg {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 6px;
+}
+
+
+/* 訊息列表 */
+
+.messages-header {
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+.messages-header .subtitle {
+    margin-top: 6px;
+}
+
+.message-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.message-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.message-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--light-yellow);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.message-top,
+.message-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.message-top span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.message-product {
+    color: var(--gold);
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.message-bottom p {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.unread-count {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    background: var(--primary);
+    border-radius: 50%;
+    font-size: 11px;
+    text-align: center;
+    line-height: 19px;
+}
+
+body:has(.messages-header) .nav-item:nth-child(4) {
+    color: var(--gold);
+}
+
+/* 聊天室 */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+}
+
+.chat-header .message-avatar {
+    width: 42px;
+    height: 42px;
+}
+
+.chat-user {
+    flex: 1;
+}
+
+.chat-product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.chat-product-image {
+    width: 56px;
+    height: 56px;
+    background: #F1EDE3;
+    color: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-product-info {
+    flex: 1;
+}
+
+.chat-product-info h3 {
+    font-size: 13px;
+}
+
+.chat-product-info .product-price {
+    font-size: 16px;
+}
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 0;
+}
+
+.chat-date {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.chat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.chat-row.sent {
+    align-items: flex-end;
+}
+
+.chat-row.received {
+    align-items: flex-start;
+}
+
+.chat-bubble {
+    max-width: 80%;
+    padding: 12px 15px;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.sent .chat-bubble {
+    background: #F5E6AC;
+    border-radius: 16px 16px 4px 16px;
+}
+
+.received .chat-bubble {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px 16px 16px 4px;
+}
+
+.chat-time {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.chat-input-bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+}
+
+.chat-input-bar input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background: var(--background);
+    padding: 12px 16px;
+    outline: none;
+    font-size: 13px;
+}
+
+.send-button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-button svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* 個人中心 */
+
+.profile-header {
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+.profile-header .subtitle {
+    margin-top: 6px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--light-yellow);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar svg {
+    width: 30px;
+    height: 30px;
+}
+
+.profile-user {
+    flex: 1;
+}
+
+.profile-card > a {
+    color: var(--muted);
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 0;
+    margin-top: 14px;
+}
+
+.profile-stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border-right: 1px solid var(--border);
+}
+
+.profile-stats > div:last-child {
+    border-right: none;
+}
+
+.profile-stats strong {
+    font-size: 23px;
+    color: var(--gold);
+}
+
+.profile-stats span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.profile-section {
+    margin-top: 26px;
+}
+
+.profile-section h2 {
+    margin-bottom: 14px;
+}
+
+.profile-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 8px;
+}
+
+.profile-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.profile-shortcuts svg {
+    color: var(--gold);
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.5;
+}
+
+.profile-eco {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    margin-top: 24px;
+    background: #EDF0E6;
+    color: #798B69;
+    border-radius: 14px;
+}
+
+.profile-eco > svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.profile-eco h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile-eco p {
+    font-size: 11px;
+}
+
+.profile-menu {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.profile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-menu a:last-child {
+    border-bottom: none;
+}
+
+.profile-menu a span {
+    flex: 1;
+    font-size: 13px;
+}
+
+.profile-menu svg {
+    width: 19px;
+    height: 19px;
+    color: var(--gold);
+    stroke-width: 1.5;
+}
+
+.profile-version {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 26px;
+}
+
+body:has(.profile-header) .nav-item:nth-child(5) {
+    color: var(--gold);
+}
+
+
+/* 交易紀錄頁 */
+
+.transactions-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.transaction-tabs {
+    display: flex;
+    gap: 6px;
+    background: #F3EFE5;
+    border-radius: 12px;
+    padding: 5px;
+    margin: 22px 0;
+}
+
+.transaction-tabs a {
+    flex: 1;
+    padding: 9px 3px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-radius: 8px;
+}
+
+.transaction-tabs a.active {
+    background: var(--primary);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.transaction-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.transaction-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.transaction-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--light-yellow);
+    color: var(--gold);
+}
+
+.transaction-status.completed {
+    background: #EDF0E6;
+    color: #798B69;
+}
+
+.transaction-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+}
+
+.transaction-image {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #F1EDE3;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.transaction-product h3 {
+    font-size: 14px;
+}
+
+.transaction-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.transaction-button {
+    padding: 7px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.completed-text {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #798B69;
+    font-size: 12px;
+}
+
+.completed-text svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* 會員錯誤提示 */
+.auth-error {
+    background: #FCE8E6;
+    color: #B45353;
+    border: 1px solid #EACACA;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+}
+
+/* 會員登出按鈕 */
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    margin-top: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 12px;
+    color: #B45353;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* 首頁商品照片 */
+.product-placeholder {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.empty-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #918D82;
+    padding: 30px 0;
+    font-size: 14px;
+}
+
+/* 商品詳細頁照片 */
+.detail-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.detail-product-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 分類頁商品照片 */
+.list-product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.list-product-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 商品收藏功能 */
+.favorite-form {
+    margin: 0;
+    flex-shrink: 0;
+    display: flex;
+}
+
+.favorite-button.favorited {
+    color: #A98248;
+}
+
+.favorite-button.favorited svg {
+    fill: #A98248;
+    stroke: #A98248;
+}
+
+/* 我的收藏頁面 */
+.favorites-page {
+    padding: 24px 20px 100px;
+}
+
+.favorites-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.favorites-header a {
+    color: #34342D;
+    display: flex;
+    align-items: center;
+}
+
+.favorites-header h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.favorites-count {
+    color: #918D82;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.favorites-page .list-product {
+    margin-bottom: 12px;
+}
+
+.saved-heart {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: #A98248;
+    stroke: #A98248;
+}
+
+.favorites-page .empty-state a {
+    color: #A98248;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+/* 個人主頁統計連結 */
+.profile-stat-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 聯絡賣家按鈕 */
+.contact-form {
+    flex: 1;
+    margin: 0;
+    display: flex;
+}
+
+.contact-button {
+    width: 100%;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.contact-button.own-product {
+    background: #E8E4DC;
+    color: #918D82;
+    cursor: default;
+}
+
+/* 聊天室商品圖片 */
+.chat-product-image {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.chat-product-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* 未讀訊息通知 */
+.unread-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #C65C50;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* 底部導覽列未讀通知 */
+a[href="/messages"]:has(.nav-unread-count) {
+    position: relative;
+}
+
+.nav-unread-count {
+    position: absolute;
+    top: -3px;
+    left: 55%;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #C65C50;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+
+/* 聊天室交易管理 */
+.chat-transaction {
+    margin: 10px 20px;
+    padding: 14px;
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 14px;
+}
+
+.chat-transaction h3 {
+    font-size: 14px;
+    margin: 0 0 6px;
+    color: #34342D;
+}
+
+.trade-description {
+    font-size: 12px;
+    color: #918D82;
+    margin: 0 0 10px;
+}
+
+.trade-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.trade-actions form {
+    flex: 1;
+}
+
+.trade-button {
+    width: 100%;
+    padding: 11px 8px;
+    background: #EFC653;
+    color: #34342D;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.trade-button.secondary {
+    background: #FFFFFF;
+    border-color: #E8E4DC;
+    color: #918D82;
+}
+
+.trade-button.success {
+    background: #798B69;
+    color: #FFFFFF;
+}
+
+.trade-completed {
+    text-align: center;
+    color: #798B69;
+    background: #EDF0E6;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.trade-completed h3 {
+    color: #798B69;
+}
+
+.trade-completed p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* 交易紀錄商品圖片 */
+.transaction-image {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.transaction-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+/* 取消及拒絕交易狀態 */
+.transaction-status.cancelled {
+    background: #F1ECE6;
+    color: #918D82;
+}
+
+.cancelled-text {
+    color: #918D82;
+    font-size: 13px;
+}
+
+
+/* 我的刊登管理 */
+
+.listing-add {
+    margin-left: auto;
+    color: #A98248;
+}
+
+.listing-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #E8E4DC;
+}
+
+.listing-actions form {
+    flex: 1;
+    margin: 0;
+}
+
+.listing-edit,
+.listing-toggle {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.listing-edit {
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    color: #34342D;
+}
+
+.listing-edit svg {
+    width: 15px;
+    height: 15px;
+}
+
+.listing-toggle {
+    width: 100%;
+    background: #F5EFD9;
+    color: #A98248;
+    border: none;
+}
+
+
+/* 商品編輯頁面 */
+
+.edit-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+
+.edit-image {
+    width: 100%;
+    height: 210px;
+    background: #F3EFE5;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.edit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.edit-image svg {
+    width: 42px;
+    height: 42px;
+    color: #A98248;
+}
+
+.edit-product-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #34342D;
+}
+
+.edit-product-form input,
+.edit-product-form textarea,
+.edit-product-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E8E4DC;
+    border-radius: 10px;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    color: #34342D;
+    outline: none;
+}
+
+.edit-product-form input:focus,
+.edit-product-form textarea:focus,
+.edit-product-form select:focus {
+    border-color: #EFC653;
+}
+
+.edit-product-form textarea {
+    resize: vertical;
+}
+
+.edit-save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #EFC653;
+    color: #34342D;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.edit-cancel-button {
+    text-align: center;
+    color: #918D82;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* 商品分享按鈕 */
+
+.share-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #34342D;
+    cursor: pointer;
+}
+
+.share-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* 會員註冊選單 */
+
+.auth-select {
+    position: relative;
+}
+
+.auth-select select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: #34342D;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.auth-select svg:last-child {
+    width: 16px;
+    height: 16px;
+    color: #918D82;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.auth-select:focus-within {
+    border-color: #EFC653;
+}
+
+/* 會員隱私提醒 */
+
+.register-privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    background: #EDF0E6;
+    border-radius: 12px;
+    color: #798B69;
+}
+
+.register-privacy svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.register-privacy p {
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* 編輯個人資料 */
+
+.avatar-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0 24px;
+}
+
+.avatar-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #F5EFD9;
+    border: 3px solid #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-preview svg {
+    width: 48px;
+    height: 48px;
+    color: #A98248;
+}
+
+.edit-product-form .avatar-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #A98248;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.avatar-upload-label svg {
+    width: 16px;
+    height: 16px;
+}
+
+.edit-product-form input:disabled {
+    background: #F1EEE8;
+    color: #918D82;
+}
+
+.profile-privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #EDF0E6;
+    color: #798B69;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.profile-privacy-note svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.profile-privacy-note p {
+    margin: 0;
+}
+
+
+/* 個人資料顯示 */
+
+.profile-avatar {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.profile-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-user {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-gender {
+    font-size: 12px;
+    color: #918D82;
+    margin-top: 4px;
+}
+
+.profile-settings {
+    flex-shrink: 0;
+    color: #918D82;
+}
+
+.profile-settings svg {
+    width: 22px;
+    height: 22px;
+}
+
+.profile-bio {
+    margin: 0 20px 18px;
+    padding: 14px 16px;
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 12px;
+}
+
+.profile-bio p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    background: #F5EFD9;
+    border-radius: 8px;
+    color: #A98248;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.profile-edit-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* 整合個人資料卡片 */
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 18px;
+}
+
+.profile-main-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.profile-inline-bio {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #E8E4DC;
+    color: #918D82;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   會員公開個人頁面
+========================= */
+
+.member-page {
+    padding: 20px 20px 110px;
+    color: #34342D;
+}
+
+/* 頁面標題 */
+
+.member-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    min-height: 36px;
+}
+
+.member-header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.member-header button {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #34342D;
+    cursor: pointer;
+    padding: 6px;
+}
+
+/* 會員資料卡片 */
+
+.member-card {
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 18px;
+    padding: 26px 20px 20px;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.member-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #F5EFD9;
+    color: #A98248;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.member-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-avatar svg {
+    width: 38px;
+    height: 38px;
+    stroke-width: 1.5;
+}
+
+.member-card h2 {
+    font-size: 21px;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.member-subtitle {
+    color: #918D82;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.member-gender {
+    color: #918D82;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+.member-bio {
+    border-top: 1px solid #E8E4DC;
+    margin-top: 20px;
+    padding-top: 16px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #918D82;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 會員統計 */
+
+.member-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #E8E4DC;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.member-stats > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.member-stats > div + div {
+    border-left: 1px solid #E8E4DC;
+}
+
+.member-stats strong {
+    color: #A98248;
+    font-size: 25px;
+}
+
+.member-stats span {
+    color: #918D82;
+    font-size: 12px;
+}
+
+/* 刊登商品 */
+
+.member-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.member-section-title h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.member-section-title span {
+    color: #918D82;
+    font-size: 12px;
+}
+
+.member-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.member-product-card {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #E8E4DC;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #34342D;
+}
+
+.member-product-image {
+    aspect-ratio: 4 / 3;
+    background: #F5EFD9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #A98248;
+}
+
+.member-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-product-info {
+    padding: 12px;
+}
+
+.member-product-category {
+    font-size: 10px;
+    color: #A98248;
+    background: #F5EFD9;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.member-product-info h3 {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 10px 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.member-product-info p {
+    color: #A98248;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 無刊登商品 */
+
+.member-empty {
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px dashed #E8E4DC;
+    border-radius: 16px;
+    padding: 35px 15px;
+}
+
+.member-empty svg {
+    width: 38px;
+    height: 38px;
+    color: #A98248;
+    stroke-width: 1.4;
+}
+
+.member-empty h3 {
+    font-size: 15px;
+    margin: 14px 0 8px;
+}
+
+.member-empty p {
+    font-size: 12px;
+    color: #918D82;
+    margin: 0;
+}
+
+
+/* 賣家資訊卡片互動 */
+
+a.seller-card {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+a.seller-card:hover {
+    background-color: #F5F1E8;
+}
+
+.seller-avatar {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.seller-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.seller-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.seller-info .subtitle {
+    line-height: 1.6;
+}
+
+.seller-card > svg {
+    flex-shrink: 0;
+}
+
+
+/* 聊天室會員資訊 */
+
+.chat-header .chat-member-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.message-avatar {
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.message-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chat-user {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-user h3 {
+    overflow-wrap: anywhere;
+}
+
+.chat-user .subtitle {
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.chat-member-arrow {
+    width: 18px;
+    height: 18px;
+    color: #918D82;
+    flex-shrink: 0;
+}

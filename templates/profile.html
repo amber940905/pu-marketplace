@@ -1,0 +1,197 @@
+
+{% extends "base.html" %}
+
+{% block title %}我的市集｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<header class="profile-header">
+    <h1>我的市集</h1>
+    <p class="subtitle">記錄每一次好物的循環。</p>
+</header>
+
+
+<!-- 個人資料 -->
+<div class="profile-card">
+
+    <div class="profile-main-row">
+
+        <div class="profile-avatar">
+
+            {% if user.avatar %}
+
+            <img src="{{ url_for('static', filename='uploads/' ~ user.avatar) }}"
+                 alt="{{ user.nickname }}的大頭貼">
+
+            {% else %}
+
+            <i data-lucide="user-round"></i>
+
+            {% endif %}
+
+        </div>
+
+        <div class="profile-user">
+
+            <h2>{{ user.nickname }}</h2>
+
+            <p class="subtitle">
+
+                {% if user.department or user.grade %}
+
+                    {{ user.department or '' }}
+
+                    {% if user.department and user.grade %}・{% endif %}
+
+                    {{ user.grade or '' }}
+
+                {% else %}
+
+                    尚未設定科系及年級
+
+                {% endif %}
+
+            </p>
+
+            {% if user.gender and user.gender != "不公開" %}
+            <p class="profile-gender">{{ user.gender }}</p>
+            {% endif %}
+
+        </div>
+
+        <a href="{{ url_for('edit_profile') }}"
+           class="profile-settings"
+           aria-label="編輯個人資料">
+
+            <i data-lucide="settings"></i>
+
+        </a>
+
+    </div>
+
+    {% if user.bio %}
+
+    <div class="profile-inline-bio">
+        {{ user.bio }}
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- 個人統計 -->
+
+<div class="profile-stats">
+
+    <div>
+        <a href="{{ url_for('my_products') }}"
+           class="profile-stat-link">
+            <strong>{{ product_count }}</strong>
+            <span>我的刊登</span>
+        </a>
+    </div>
+
+    <div>
+        <a href="{{ url_for('my_favorites') }}"
+           class="profile-stat-link">
+            <strong>{{ favorite_count }}</strong>
+            <span>我的收藏</span>
+        </a>
+    </div>
+
+    <div>
+        <a href="{{ url_for('transaction_list', status='已完成') }}"
+           class="profile-stat-link">
+            <strong>{{ completed_count }}</strong>
+            <span>完成交易</span>
+        </a>
+    </div>
+
+</div>
+
+<!-- 交易管理 -->
+<section class="profile-section">
+
+    <h2>我的交易</h2>
+
+    <div class="profile-shortcuts">
+
+        <a href="/transactions?status=進行中">
+            <i data-lucide="clock"></i>
+            <span>進行中</span>
+        </a>
+
+        <a href="/transactions?status=待面交">
+            <i data-lucide="handshake"></i>
+            <span>待面交</span>
+        </a>
+
+        <a href="/transactions?status=已完成">
+            <i data-lucide="circle-check"></i>
+            <span>已完成</span>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- 永續提醒 -->
+<div class="profile-eco">
+
+    <i data-lucide="leaf"></i>
+
+    <div>
+        <h3>每一次循環，都有意義。</h3>
+        <p>讓閒置物品延續價值，一起實踐永續校園。</p>
+    </div>
+
+</div>
+
+<!-- 帳號管理 -->
+<section class="profile-section">
+
+    <h2>帳號管理</h2>
+
+    <div class="profile-menu">
+
+
+        <a href="/publish">
+            <i data-lucide="package"></i>
+            <span>商品刊登</span>
+            <i data-lucide="chevron-right"></i>
+        </a>
+
+        <a href="{{ url_for('my_products') }}">
+            <i data-lucide="package-open"></i>
+            <span>刊登管理</span>
+            <i data-lucide="chevron-right"></i>
+        </a>
+
+        <a href="/transactions">
+            <i data-lucide="clipboard-list"></i>
+            <span>交易紀錄</span>
+            <i data-lucide="chevron-right"></i>
+        </a>
+
+        <a href="/messages">
+            <i data-lucide="message-circle"></i>
+            <span>我的訊息</span>
+            <i data-lucide="chevron-right"></i>
+        </a>
+
+        <form action="/logout" method="POST">
+
+            <button type="submit" class="logout-button">
+                <i data-lucide="log-out"></i>
+                登出帳號
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<p class="profile-version">靜宜二手市集・Version 1.0</p>
+
+{% endblock %}

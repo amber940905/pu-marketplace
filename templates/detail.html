@@ -1,0 +1,186 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="detail-header">
+    <a href="/category">
+        <i data-lucide="arrow-left"></i>
+    </a>
+    <h2>商品詳情</h2>
+    <button type="button"
+        id="share-product"
+        class="share-button"
+        data-title="{{ product.name }}"
+        aria-label="分享商品">
+
+    <i data-lucide="share-2"></i>
+
+</button>
+</div>
+
+<!-- 商品圖片 -->
+<div class="detail-image">
+
+    {% if product.image %}
+    <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+         alt="{{ product.name }}"
+         class="detail-product-image">
+    {% else %}
+    <i data-lucide="package"></i>
+    {% endif %}
+
+</div>
+<!-- 商品資訊 -->
+<section class="detail-info">
+
+    <div class="detail-tags">
+        <span class="tag">{{ product.category }}</span>
+        <span class="tag">{{ product.condition }}</span>
+    </div>
+
+    <h1>{{ product.name }}</h1>
+    <p class="detail-price">NT${{ product.price }}</p>
+
+    <div class="detail-location">
+        <i data-lucide="map-pin"></i>
+        {{ product.location }}
+    </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- 商品描述 -->
+<section class="detail-description">
+    <h2>商品描述</h2>
+    <p>{{ product.description }}</p>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- 賣家資訊 -->
+<section class="seller-section">
+
+    <h2>賣家資訊</h2>
+
+    {% if seller %}
+
+    <a href="{{ url_for('member_profile', member_id=seller._id) }}"
+       class="seller-card"
+       aria-label="查看 {{ seller.nickname }} 的會員資料">
+
+        <div class="seller-avatar">
+
+            {% if seller.avatar %}
+            <img src="{{ url_for('static', filename='uploads/' ~ seller.avatar) }}"
+                 alt="{{ seller.nickname }}的大頭貼">
+            {% else %}
+            <i data-lucide="user-round"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="seller-info">
+
+            <h3>{{ seller.nickname }}</h3>
+
+            <p class="subtitle">
+
+                {% if seller.department or seller.grade %}
+
+                    {{ seller.department or '' }}
+
+                    {% if seller.department and seller.grade %}
+                        ・
+                    {% endif %}
+
+                    {{ seller.grade or '' }}
+
+                {% else %}
+                    尚未公開科系及年級
+                {% endif %}
+
+            </p>
+
+        </div>
+
+        <i data-lucide="chevron-right"></i>
+
+    </a>
+
+    {% else %}
+
+    <div class="seller-card">
+
+        <div class="seller-avatar">
+            <i data-lucide="user-round"></i>
+        </div>
+
+        <div class="seller-info">
+            <h3>{{ product.seller_name }}</h3>
+            <p class="subtitle">會員資料暫無法取得</p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- 環保提醒 -->
+<div class="eco-note">
+    <i data-lucide="leaf"></i>
+    <p>每一次二手交易，都是對環境的一份心意。</p>
+</div>
+
+{% endblock %}
+
+{% block navbar %}
+
+
+<div class="detail-actions">
+
+    <form action="{{ url_for('toggle_favorite', product_id=product_id) }}"
+          method="POST" class="favorite-form">
+
+        <button type="submit"
+                class="favorite-button {% if is_favorited %}favorited{% endif %}"
+                aria-label="收藏或取消收藏"
+                aria-pressed="{{ 'true' if is_favorited else 'false' }}">
+            <i data-lucide="heart"></i>
+        </button>
+
+    </form>
+
+
+{% if session.get("user_id") == product.seller_id %}
+
+    <button type="button" class="contact-button own-product" disabled>
+        <i data-lucide="package"></i>
+        這是我的商品
+    </button>
+
+{% else %}
+
+    <form action="{{ url_for('contact_seller', product_id=product_id) }}"
+          method="POST" class="contact-form">
+
+        <button type="submit" class="contact-button">
+            <i data-lucide="message-circle"></i>
+            聯絡賣家
+        </button>
+
+    </form>
+
+{% endif %}
+
+
+</div>
+
+{% endblock %}
+

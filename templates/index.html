@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<header class="home-header">
+    <h1>靜宜二手市集</h1>
+    <p class="subtitle">讓好物，延續校園日常。</p>
+</header>
+
+<!-- 搜尋欄 -->
+<form class="search-bar" action="/category" method="get">
+    <i data-lucide="search"></i>
+    <input type="search" name="q"
+           placeholder="搜尋書籍、課程或校園好物">
+</form>
+
+<!-- 首頁 Banner -->
+<section class="home-banner">
+    <p>｜校園循環計畫</p>
+    <h2>讓閒置，遇見新日常。</h2>
+    <a href="/category">探索好物 ↗</a>
+</section>
+
+<!-- 商品分類 -->
+<section class="category-grid">
+
+    <a href="/category?type=書籍教材">
+        <div class="category-icon">
+            <i data-lucide="book-open"></i>
+        </div>
+        <span>書籍教材</span>
+    </a>
+
+    <a href="/category?type=3C用品">
+        <div class="category-icon">
+            <i data-lucide="headphones"></i>
+        </div>
+        <span>3C用品</span>
+    </a>
+
+    <a href="/category?type=服飾配件">
+        <div class="category-icon">
+            <i data-lucide="shirt"></i>
+        </div>
+        <span>服飾配件</span>
+    </a>
+
+    <a href="/category?type=宿舍生活">
+        <div class="category-icon">
+            <i data-lucide="lamp-desk"></i>
+        </div>
+        <span>宿舍生活</span>
+    </a>
+
+    <a href="/category?type=其他好物">
+        <div class="category-icon">
+            <i data-lucide="package"></i>
+        </div>
+        <span>其他好物</span>
+    </a>
+
+</section>
+
+<!-- 最新上架 -->
+<div class="section-heading">
+    <h2>最新上架</h2>
+    <a href="/category">查看全部 ›</a>
+</div>
+
+
+<section class="product-grid">
+
+    {% for product in latest_products %}
+
+    <a href="/detail/{{ product._id }}" class="product-card">
+
+        <div class="product-placeholder">
+
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                 alt="{{ product.name }}"
+                 class="product-image">
+            {% else %}
+            <i data-lucide="package"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="product-info">
+
+            <p class="product-name">{{ product.name }}</p>
+
+            <p class="product-price">NT${{ product.price }}</p>
+
+            <p class="product-meta">
+                {{ product.condition }}・{{ product.location }}
+            </p>
+
+        </div>
+
+    </a>
+
+    {% else %}
+
+    <p class="empty-products">目前還沒有刊登商品。</p>
+
+    {% endfor %}
+
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,156 @@
+
+{% extends "base.html" %}
+
+{% block title %}交易紀錄｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="transactions-header">
+
+    <a href="/profile">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    <h2>交易紀錄</h2>
+
+</div>
+
+<p class="subtitle">查看你的校園二手交易進度。</p>
+
+<div class="transaction-tabs">
+
+    {% for status in ["全部", "進行中", "待面交", "已完成"] %}
+
+    <a href="{{ url_for('transaction_list', status=status) }}"
+       class="{% if selected == status %}active{% endif %}">
+        {{ status }}
+    </a>
+
+    {% endfor %}
+
+</div>
+
+<div class="transaction-list">
+
+    {% for trade in trade_list %}
+
+    <div class="transaction-card">
+
+        <div class="transaction-top">
+
+            <span class="trade-date"
+                  data-time="{{ trade.created_at.isoformat() }}Z">
+                {{ trade.created_at.strftime('%Y/%m/%d') }}
+            </span>
+
+            <span class="transaction-status
+                {% if trade.status == '已完成' %}completed{% endif %}
+                {% if trade.status in ['已取消', '已拒絕'] %}cancelled{% endif %}">
+                {{ trade.status }}
+            </span>
+
+        </div>
+
+        <a href="/detail/{{ trade.product_id }}"
+           class="transaction-product">
+
+            <div class="transaction-image">
+
+                {% if trade.product_image %}
+
+                <img src="{{ url_for('static', filename='uploads/' ~ trade.product_image) }}"
+                     alt="{{ trade.product_name }}">
+
+                {% else %}
+
+                <i data-lucide="package"></i>
+
+                {% endif %}
+
+            </div>
+
+            <div>
+
+                <h3>{{ trade.product_name }}</h3>
+
+                <p class="subtitle">
+                    {{ '賣家' if trade.role == '買家' else '買家' }}：
+                    {{ trade.other_name }}
+                </p>
+
+                <p class="subtitle">
+                    我的身分：{{ trade.role }}
+                </p>
+
+                <p class="product-price">
+                    NT${{ trade.price }}
+                </p>
+
+            </div>
+
+        </a>
+
+        <div class="transaction-actions">
+
+            {% if trade.status == "已完成" %}
+
+            <span class="completed-text">
+                <i data-lucide="circle-check"></i>
+                交易已完成
+            </span>
+
+            {% elif trade.status in ["已取消", "已拒絕"] %}
+
+            <span class="cancelled-text">
+                {{ trade.status }}
+            </span>
+
+            {% else %}
+
+            <a href="{{ url_for('chat', conversation_id=trade.conversation_id) }}"
+               class="transaction-button">
+                查看交易進度
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i data-lucide="clipboard-list"></i>
+
+        <h3>目前沒有相關交易紀錄</h3>
+
+        <p>探索校園二手好物，開始你的循環生活。</p>
+
+        <a href="/category">探索二手好物</a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="eco-note">
+    <i data-lucide="leaf"></i>
+    <p>感謝你參與校園物品循環，讓資源獲得更充分的利用。</p>
+</div>
+
+<script>
+    document.querySelectorAll(".trade-date").forEach(item => {
+        item.textContent = new Date(item.dataset.time)
+            .toLocaleDateString("zh-TW", {
+                timeZone: "Asia/Taipei",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            });
+    });
+</script>
+
+{% endblock %}

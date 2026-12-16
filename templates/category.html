@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}探索好物｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<header class="category-header">
+    <h1>探索好物</h1>
+    <p class="subtitle">在校園裡，找到你需要的物品。</p>
+</header>
+
+<form class="search-bar" action="/category" method="get">
+    <i data-lucide="search"></i>
+    <input type="search" name="q"
+           value="{{ keyword }}"
+           placeholder="搜尋你需要的校園好物">
+    <input type="hidden" name="type" value="{{ selected }}">
+</form>
+
+<div class="category-layout">
+
+    <!-- 左側分類 -->
+    <aside class="category-sidebar">
+
+        {% for item in ["全部商品", "書籍教材", "3C用品",
+                        "服飾配件", "宿舍生活", "其他好物"] %}
+
+        <a href="{{ url_for('category', type=item, q=keyword) }}"
+           class="category-option {% if selected == item %}selected{% endif %}">
+            {{ item }}
+        </a>
+
+        {% endfor %}
+
+    </aside>
+
+    <!-- 右側商品列表 -->
+    <section class="category-products">
+
+        <h2>{{ selected }}</h2>
+        <p class="subtitle">讓好物延續新的生活。</p>
+
+
+
+        <div class="category-result">
+    共 {{ products|length }} 件商品
+</div>
+
+
+{% for product in products %}
+
+    <a href="/detail/{{ product._id }}" class="list-product">
+
+        <div class="list-product-image">
+
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                 alt="{{ product.name }}"
+                 class="list-product-photo">
+            {% else %}
+            <i data-lucide="package"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="list-product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="product-meta">
+                {{ product.condition }}・{{ product.location }}
+            </p>
+            <p class="product-price">NT${{ product.price }}</p>
+        </div>
+
+    </a>
+
+{% else %}
+
+    <div class="empty-state">
+        <i data-lucide="package-open"></i>
+        <p>目前沒有符合的商品</p>
+    </div>
+
+{% endfor %}
+
+
+    </section>
+
+</div>
+
+{% endblock %}

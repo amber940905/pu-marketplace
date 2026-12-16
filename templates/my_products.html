@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}我的刊登｜靜宜二手市集{% endblock %}
+
+{% block content %}
+
+<div class="transactions-header">
+
+    <a href="/profile">
+        <i data-lucide="arrow-left"></i>
+    </a>
+
+    <h2>我的刊登</h2>
+
+    <a href="/publish" class="listing-add">
+        <i data-lucide="plus"></i>
+    </a>
+
+</div>
+
+<p class="subtitle">管理你的校園二手好物。</p>
+
+<div class="transaction-list">
+
+    {% for product in my_product_list %}
+
+    <div class="transaction-card">
+
+        <div class="transaction-top">
+
+            <span>{{ product.category }}</span>
+
+            <span class="transaction-status
+                {% if product.status == 'sold' %}completed{% endif %}
+                {% if product.status == 'hidden' %}cancelled{% endif %}">
+
+                {% if product.status == "available" %}
+                    販售中
+                {% elif product.status == "reserved" %}
+                    待面交
+                {% elif product.status == "sold" %}
+                    已售出
+                {% elif product.status == "hidden" %}
+                    已下架
+                {% endif %}
+
+            </span>
+
+        </div>
+
+        <a href="/detail/{{ product._id }}"
+           class="transaction-product">
+
+            <div class="transaction-image">
+
+                {% if product.image %}
+
+                <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                     alt="{{ product.name }}">
+
+                {% else %}
+
+                <i data-lucide="package"></i>
+
+                {% endif %}
+
+            </div>
+
+            <div>
+                <h3>{{ product.name }}</h3>
+                <p class="subtitle">{{ product.condition }}</p>
+                <p class="product-price">NT${{ product.price }}</p>
+            </div>
+
+        </a>
+
+        {% if product.status in ["available", "hidden"] %}
+
+        <div class="listing-actions">
+
+            <a href="/edit-product/{{ product._id }}"
+               class="listing-edit">
+                <i data-lucide="pencil"></i>
+                編輯商品
+            </a>
+
+            <form action="/toggle-product/{{ product._id }}"
+                  method="POST"
+                  onsubmit="return confirm('確定變更商品上架狀態嗎？')">
+
+                <button type="submit" class="listing-toggle">
+
+                    {% if product.status == "available" %}
+                        下架商品
+                    {% else %}
+                        重新上架
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% elif product.status == "sold" %}
+
+        <div class="transaction-actions">
+            <span class="completed-text">
+                <i data-lucide="circle-check"></i>
+                商品已售出
+            </span>
+        </div>
+
+        {% elif product.status == "reserved" %}
+
+        <div class="transaction-actions">
+            <span class="subtitle">交易進行中，暫時無法修改商品。</span>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <i data-lucide="package-open"></i>
+
+        <h3>目前還沒有刊登商品</h3>
+
+        <p>讓你的閒置好物找到新的主人。</p>
+
+        <a href="/publish">立即刊登</a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="eco-note">
+    <i data-lucide="leaf"></i>
+    <p>讓閒置物品重新發揮價值，一起打造永續校園。</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}我的收藏{% endblock %}
+
+{% block content %}
+
+<div class="favorites-page">
+
+    <div class="favorites-header">
+        <a href="/profile">
+            <i data-lucide="chevron-left"></i>
+        </a>
+        <h2>我的收藏</h2>
+    </div>
+
+    <p class="favorites-count">
+        共 {{ saved_products|length }} 件收藏商品
+    </p>
+
+    {% for product in saved_products %}
+
+    <a href="/detail/{{ product._id }}" class="list-product">
+
+        <div class="list-product-image">
+            {% if product.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}"
+                 alt="{{ product.name }}"
+                 class="list-product-photo">
+            {% else %}
+            <i data-lucide="package"></i>
+            {% endif %}
+        </div>
+
+        <div class="list-product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="product-meta">{{ product.condition }}</p>
+            <p class="product-price">NT${{ product.price }}</p>
+        </div>
+
+        <i data-lucide="heart" class="saved-heart"></i>
+
+    </a>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i data-lucide="heart"></i>
+        <p>目前還沒有收藏商品</p>
+        <a href="/category">去探索更多好物</a>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
